@@ -24,7 +24,7 @@ h1{font-size:20px;margin:0;font-weight:700}
 h2{font-size:17px;margin:0 0 10px;font-weight:700}
 h3{font-size:15px;margin:14px 0 6px;font-weight:700}
 .ib{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--bd);background:var(--card);font-weight:700;font-size:20px;font-style:italic;font-family:Georgia,serif;cursor:pointer;flex:none}
-.menu{display:grid;grid-template-columns:repeat(4,minmax(0,110px));justify-content:start;gap:10px;max-width:1000px;margin:6px auto 12px;padding:0 14px}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,110px));justify-content:start;gap:10px;max-width:1000px;margin:6px auto 12px;padding:0 14px}
 .menu button{aspect-ratio:1/1;min-height:72px;border-radius:14px;border:1.5px solid var(--bd);background:var(--card);box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-size:14px;font-weight:700;padding:6px}
 .menu button svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .menu button[aria-current=true]{background:var(--sel);border-color:var(--pri);color:var(--pri)}
@@ -105,6 +105,7 @@ details ul{padding-left:18px}
 <nav class="menu" aria-label="Menú">
   <button type="button" data-v="gen"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Generar</button>
   <button type="button" data-v="ant"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v5M17.5 9.5v5"/></svg>Anticipos</button>
+  <button type="button" data-v="ap"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M17 8v6M14.5 11h5"/></svg>Aportes</button>
   <button type="button" data-v="aj"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>Ajustes</button>
   <button type="button" data-v="resp"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>Respaldo</button>
 </nav>
@@ -148,6 +149,26 @@ details ul{padding-left:18px}
     </div>
     <p class="help">El anticipo es el monto líquido. La boleta se calcula hacia arriba con la tasa del año de la boleta.</p>
     <p id="msg-ant" class="msg" hidden></p>
+  </div>
+</section>
+
+<!-- APORTES -->
+<section id="v-ap" hidden>
+  <div class="card">
+    <h2>Aporte de un socio</h2>
+    <div class="grid">
+      <div><label for="ap-socio">Socio</label><select id="ap-socio"></select></div>
+      <div><label for="ap-monto">Monto pagado ($, total)</label><input id="ap-monto" type="text" inputmode="numeric" autocomplete="off" placeholder="30.000"></div>
+      <div class="full"><label for="ap-desc">Descripción del gasto</label><input id="ap-desc" type="text" autocomplete="off" placeholder="Ej.: Dominio IASP"></div>
+      <div><label for="ap-mes">Mes del aporte</label><select id="ap-mes"></select></div>
+      <div><label for="ap-anio">Año del aporte</label><input id="ap-anio" type="number" inputmode="numeric" min="2000" max="2100"></div>
+      <div><label for="ap-meses">Meses hasta la devolución</label><input id="ap-meses" type="number" inputmode="numeric" min="0" max="36"></div>
+      <div><label for="ap-div">División</label><input id="ap-div" type="text" autocomplete="off"></div>
+      <div class="full"><label for="ap-proy">Proyecto (opcional)</label><input id="ap-proy" type="text" list="dl-proy" autocomplete="off"></div>
+      <div class="full"><label style="margin:0;display:flex;gap:8px;align-items:center;font-size:14px;color:var(--tx)"><input type="checkbox" id="ap-iva" style="width:22px;min-height:22px">El monto incluye IVA que se recupera (IVA crédito)</label></div>
+    </div>
+    <p class="help">Cada aporte genera 2 líneas (gasto y Aportes por Capitalizar) y su devolución proyectada con 2 líneas (Aportes por Capitalizar y Banco), por el mismo monto.</p>
+    <p id="msg-ap" class="msg" hidden></p>
   </div>
 </section>
 
@@ -207,6 +228,16 @@ details ul{padding-left:18px}
     <div id="lst-tasas"></div>
     <div class="row" style="margin-top:8px"><button class="btn" id="aj-tasa-add" type="button">Agregar año</button></div>
     <p class="help">Si el año de la boleta no está, se usa el último año anterior.</p>
+  </div>
+  <div class="card">
+    <h2>Aportes de socios</h2>
+    <div class="grid">
+      <div><label for="aj-mdev">Meses hasta la devolución</label><input id="aj-mdev" type="number" inputmode="numeric" min="0" max="36"></div>
+      <div><label for="aj-estap">Estado por defecto</label><select id="aj-estap"><option>Proyectado</option><option>Realizado</option></select></div>
+      <div><label for="aj-divap">División por defecto</label><input id="aj-divap" type="text"></div>
+      <div><label for="aj-ubap">Ubicación del gasto</label><input id="aj-ubap" type="text"></div>
+    </div>
+    <p class="help">Los socios se editan en la tarjeta Anticipos.</p>
   </div>
   <div class="card">
     <h2>Apariencia</h2>
@@ -298,7 +329,7 @@ details ul{padding-left:18px}
   <details open><summary>Qué hace</summary>
     <p>Con el monto bruto total de una licitación, el número de cuotas y el mes de la primera, arma las filas del Libro DIARIO: por cada cuota, 3 líneas de factura y 2 líneas de pago. En Anticipos arma las 2 líneas del anticipo a un socio y las 3 líneas proyectadas de la boleta que lo rebaja. Es una herramienta a la medida de tu Libro de Contabilidad.</p></details>
   <details><summary>Cómo usar</summary>
-    <ul><li>Completa proyecto, monto, cuotas, primer mes y desfase.</li><li>Toca "Generar asientos" y revisa el resumen.</li><li>Toca "Copiar filas" y pega al final de la hoja Libro DIARIO.</li><li>Fecha, ID, Asiento, Respaldo y Operación quedan vacíos para que los completes.</li><li>Anticipos: elige socio y monto; la boleta sale en el mes que indiques, con la retención del año de la boleta.</li><li>Cada cuota se divide en partes iguales y la última absorbe la diferencia. El IVA se calcula sobre cada cuota.</li></ul></details>
+    <ul><li>Completa proyecto, monto, cuotas, primer mes y desfase.</li><li>Toca "Generar asientos" y revisa el resumen.</li><li>Toca "Copiar filas" y pega al final de la hoja Libro DIARIO.</li><li>Fecha, ID, Asiento, Respaldo y Operación quedan vacíos para que los completes.</li><li>Anticipos: elige socio y monto; la boleta sale en el mes que indiques, con la retención del año de la boleta.</li><li>Aportes: cuando un socio paga un gasto con su plata, arma el aporte y la devolución proyectada, cada uno con 2 líneas.</li><li>Cada cuota se divide en partes iguales y la última absorbe la diferencia. El IVA se calcula sobre cada cuota.</li></ul></details>
   <details><summary>Respaldo</summary>
     <p>En "Respaldo" bajas o copias tus ajustes y proyectos. Avisa en amarillo a los 7 días y en rojo a los 14 sin respaldar. Al restaurar ves un resumen, se guarda una copia previa y puedes deshacer.</p></details>
   <details><summary>PIN</summary>
@@ -315,7 +346,7 @@ details ul{padding-left:18px}
 <script>
 (function () {
 'use strict';
-var APP = 'll_cuotas_', VERSION = '1.2.0', VFECHA = '23-12-2026';
+var APP = 'll_cuotas_', VERSION = '1.2.1', VFECHA = '23-12-2026';
 var MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 var COLS = ['Año','Mes','Día','Fecha','ID','Asiento','Estado','Clase','Cuenta','Glosa','Debe','Haber','Observaciónes','División','Proyecto','Respaldo','Operación','Ubicación'];
 var CUENTAS = [
