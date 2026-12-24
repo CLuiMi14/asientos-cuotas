@@ -1,5 +1,5 @@
 /* Asientos de cuotas · service worker. Subir VERSION en cada versión nueva. */
-var VERSION = '1.2.2';
+var VERSION = '1.3.0';
 var CACHE = 'ac-asientos-' + VERSION;
 var ARCHIVOS = ['./', 'index.html', 'manifest.webmanifest', 'luilab-firma.js', 'xlsx.full.min.js',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];

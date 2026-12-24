@@ -29,7 +29,18 @@ h3{font-size:15px;margin:14px 0 6px;font-weight:700}
 .menu button span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .menu button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .menu button[aria-current=true]{background:var(--sel);border-color:var(--pri);color:var(--pri)}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:0 0 12px;box-shadow:var(--sh)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:0 0 10px;box-shadow:var(--sh)}
+.fr{display:flex;gap:8px;align-items:flex-end;margin:0 0 8px}
+.fr>div{min-width:0}
+.fr .fx{flex:1 1 0}
+.fr .w3{flex:0 0 58px}.fr .w4{flex:0 0 68px}.fr .w5{flex:0 0 76px}.fr .w6{flex:0 0 92px}.fr .w7{flex:0 0 104px}.fr .w8{flex:0 0 118px}
+.fr label{font-size:12px;margin:0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr input,.fr select{min-height:42px;padding:6px 8px;font-size:15px}
+.fr input.num{text-align:center;padding-left:2px;padding-right:2px}
+.fr .chk{flex:0 0 auto;display:flex;align-items:center;min-height:42px}
+.fr .chk label{display:flex;gap:6px;align-items:center;margin:0;font-size:13px;color:var(--tx)}
+.fr .chk input{width:22px;min-height:22px;padding:0}
+@media(max-width:340px){.fr{flex-wrap:wrap}.fr .fx{flex:1 1 100px}}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
 .grid .full{grid-column:1/-1}
 label{display:block;font-size:13px;color:var(--tx2);margin:0 0 3px}
@@ -79,6 +90,25 @@ details ul{padding-left:18px}
 [hidden]{display:none!important}
 @media(max-width:420px){.grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:700px){
+.menu{grid-template-columns:repeat(5,88px);gap:10px}
+.menu button{font-size:12.5px;gap:4px;padding:6px 2px}
+.menu button svg{width:26px;height:26px}
+.fr{gap:12px;margin-bottom:10px}
+.fr .w3{flex-basis:84px}.fr .w4{flex-basis:96px}.fr .w5{flex-basis:120px}.fr .w6{flex-basis:130px}.fr .w7{flex-basis:150px}.fr .w8{flex-basis:170px}
+.fr label{font-size:13px}
+.fr input,.fr select{min-height:46px;font-size:16px;padding:8px 12px}
+.card{padding:16px}
+}
+@media(min-width:1000px){
+header.top,.menu,.wrap{max-width:1280px}
+.aviso{max-width:1252px}
+main.wrap{display:grid;grid-template-columns:minmax(420px,500px) minmax(0,1fr);gap:0 16px;align-items:start}
+main.wrap>section{grid-column:1;grid-row:1}
+main.wrap>section#v-aj,main.wrap>section#v-resp{grid-column:1/-1;max-width:760px}
+#res{grid-column:2;grid-row:1}
+.tw{max-height:66vh}
+}
 </style>
 </head>
 <body>
@@ -116,39 +146,42 @@ details ul{padding-left:18px}
 <!-- GENERAR -->
 <section id="v-gen">
   <div class="card">
-    <h2>Datos de la licitación</h2>
-    <div class="grid">
-      <div class="full"><label for="f-proy">Proyecto</label>
-        <input id="f-proy" type="text" list="dl-proy" autocomplete="off" placeholder="Nombre del proyecto"><datalist id="dl-proy"></datalist></div>
-      <div class="full"><label for="f-monto">Monto bruto total ($, con IVA)</label>
-        <input id="f-monto" type="text" inputmode="numeric" autocomplete="off" placeholder="1.000.000"></div>
-      <div><label for="f-cuotas">N° de cuotas</label><input id="f-cuotas" type="number" inputmode="numeric" min="1" max="120"></div>
-      <div><label for="f-desf">Desfase del pago (meses)</label><input id="f-desf" type="number" inputmode="numeric" min="0" max="24"></div>
-      <div><label for="f-mes">Primera cuota: mes</label><select id="f-mes"></select></div>
-      <div><label for="f-anio">Primera cuota: año</label><input id="f-anio" type="number" inputmode="numeric" min="2000" max="2100"></div>
-      <div class="full"><label for="f-div">División</label><input id="f-div" type="text" autocomplete="off"></div>
+    <div class="fr">
+      <div class="fx"><label for="f-proy">Proyecto</label><input id="f-proy" type="text" list="dl-proy" autocomplete="off" placeholder="Nombre del proyecto"><datalist id="dl-proy"></datalist></div>
+      <div class="w6"><label for="f-div">División</label><input id="f-div" type="text" autocomplete="off"></div>
+    </div>
+    <div class="fr">
+      <div class="fx"><label for="f-monto">Monto bruto total ($, con IVA)</label><input id="f-monto" type="text" inputmode="numeric" autocomplete="off" placeholder="1.000.000"></div>
+    </div>
+    <div class="fr">
+      <div class="w3"><label for="f-cuotas">Cuotas</label><input id="f-cuotas" class="num" type="text" inputmode="numeric" maxlength="3"></div>
+      <div class="w3"><label for="f-desf">Desfase</label><input id="f-desf" class="num" type="text" inputmode="numeric" maxlength="2"></div>
+      <div class="fx"><label for="f-mes">Mes 1ª cuota</label><select id="f-mes"></select></div>
+      <div class="w4"><label for="f-anio">Año</label><input id="f-anio" class="num" type="text" inputmode="numeric" maxlength="4"></div>
     </div>
     <p id="msg-gen" class="msg" hidden></p>
   </div>
-
 </section>
 
 <!-- ANTICIPOS -->
 <section id="v-ant" hidden>
   <div class="card">
-    <h2>Anticipo a un socio</h2>
-    <div class="grid">
-      <div><label for="a-socio">Socio</label><select id="a-socio"></select></div>
-      <div><label for="a-estado">Estado de las filas</label><select id="a-estado"><option>Proyectado</option><option>Realizado</option></select></div>
-      <div class="full"><label for="a-proy">Proyecto</label><input id="a-proy" type="text" list="dl-proy" autocomplete="off" placeholder="Nombre del proyecto"></div>
-      <div class="full"><label for="a-monto">Monto del anticipo ($, lo que sale del banco)</label><input id="a-monto" type="text" inputmode="numeric" autocomplete="off" placeholder="660.000"></div>
-      <div><label for="a-mes">Mes del anticipo</label><select id="a-mes"></select></div>
-      <div><label for="a-anio">Año del anticipo</label><input id="a-anio" type="number" inputmode="numeric" min="2000" max="2100"></div>
-      <div><label for="a-meses">Meses hasta la boleta</label><input id="a-meses" type="number" inputmode="numeric" min="0" max="36"></div>
-      <div><label for="a-tasa">Tasa de retención % (opcional)</label><input id="a-tasa" type="text" inputmode="decimal" placeholder="Automática"></div>
-      <div class="full"><label for="a-div">División</label><input id="a-div" type="text" autocomplete="off"></div>
+    <div class="fr">
+      <div class="w8"><label for="a-socio">Socio</label><select id="a-socio"></select></div>
+      <div class="fx"><label for="a-proy">Proyecto</label><input id="a-proy" type="text" list="dl-proy" autocomplete="off" placeholder="Nombre del proyecto"></div>
     </div>
-    <p class="help">El anticipo es el monto líquido. La boleta se calcula hacia arriba con la tasa del año de la boleta.</p>
+    <div class="fr">
+      <div class="fx"><label for="a-monto">Anticipo líquido ($, sale del banco)</label><input id="a-monto" type="text" inputmode="numeric" autocomplete="off" placeholder="660.000"></div>
+    </div>
+    <div class="fr">
+      <div class="fx"><label for="a-mes">Mes anticipo</label><select id="a-mes"></select></div>
+      <div class="w4"><label for="a-anio">Año</label><input id="a-anio" class="num" type="text" inputmode="numeric" maxlength="4"></div>
+      <div class="w5"><label for="a-meses">Meses boleta</label><input id="a-meses" class="num" type="text" inputmode="numeric" maxlength="2"></div>
+    </div>
+    <div class="fr">
+      <div class="w5"><label for="a-tasa">Retención %</label><input id="a-tasa" type="text" inputmode="decimal" placeholder="Auto"></div>
+      <div class="fx"><label for="a-div">División</label><input id="a-div" type="text" autocomplete="off"></div>
+    </div>
     <p id="msg-ant" class="msg" hidden></p>
   </div>
 </section>
@@ -156,19 +189,19 @@ details ul{padding-left:18px}
 <!-- APORTES -->
 <section id="v-ap" hidden>
   <div class="card">
-    <h2>Aporte de un socio</h2>
-    <div class="grid">
-      <div><label for="ap-socio">Socio</label><select id="ap-socio"></select></div>
-      <div><label for="ap-monto">Monto pagado ($, total)</label><input id="ap-monto" type="text" inputmode="numeric" autocomplete="off" placeholder="30.000"></div>
-      <div class="full"><label for="ap-desc">Descripción del gasto</label><input id="ap-desc" type="text" autocomplete="off" placeholder="Ej.: Dominio IASP"></div>
-      <div><label for="ap-mes">Mes del aporte</label><select id="ap-mes"></select></div>
-      <div><label for="ap-anio">Año del aporte</label><input id="ap-anio" type="number" inputmode="numeric" min="2000" max="2100"></div>
-      <div><label for="ap-meses">Meses hasta la devolución</label><input id="ap-meses" type="number" inputmode="numeric" min="0" max="36"></div>
-      <div><label for="ap-div">División</label><input id="ap-div" type="text" autocomplete="off"></div>
-      <div class="full"><label for="ap-proy">Proyecto (opcional)</label><input id="ap-proy" type="text" list="dl-proy" autocomplete="off"></div>
-      <div class="full"><label style="margin:0;display:flex;gap:8px;align-items:center;font-size:14px;color:var(--tx)"><input type="checkbox" id="ap-iva" style="width:22px;min-height:22px">El monto incluye IVA que se recupera (IVA crédito)</label></div>
+    <div class="fr">
+      <div class="w7"><label for="ap-monto">Monto pagado ($)</label><input id="ap-monto" type="text" inputmode="numeric" autocomplete="off" placeholder="30.000"></div>
+      <div class="fx"><label for="ap-desc">Descripción del gasto</label><input id="ap-desc" type="text" autocomplete="off" placeholder="Ej.: Dominio IASP"></div>
     </div>
-    <p class="help">Cada aporte genera 2 líneas (gasto y Aportes por Capitalizar) y su devolución proyectada con 2 líneas (Aportes por Capitalizar y Banco), por el mismo monto.</p>
+    <div class="fr">
+      <div class="fx"><label for="ap-socio">Socio</label><select id="ap-socio"></select></div>
+      <div class="chk"><label for="ap-iva"><input type="checkbox" id="ap-iva">Con IVA crédito</label></div>
+    </div>
+    <div class="fr">
+      <div class="fx"><label for="ap-mes">Mes aporte</label><select id="ap-mes"></select></div>
+      <div class="w4"><label for="ap-anio">Año</label><input id="ap-anio" class="num" type="text" inputmode="numeric" maxlength="4"></div>
+      <div class="w5"><label for="ap-meses">Meses devol.</label><input id="ap-meses" class="num" type="text" inputmode="numeric" maxlength="2"></div>
+    </div>
     <p id="msg-ap" class="msg" hidden></p>
   </div>
 </section>
@@ -330,7 +363,7 @@ details ul{padding-left:18px}
   <details open><summary>Qué hace</summary>
     <p>Con el monto bruto total de una licitación, el número de cuotas y el mes de la primera, arma las filas del Libro DIARIO: por cada cuota, 3 líneas de factura y 2 líneas de pago. En Anticipos arma las 2 líneas del anticipo a un socio y las 3 líneas proyectadas de la boleta que lo rebaja. Es una herramienta a la medida de tu Libro de Contabilidad.</p></details>
   <details><summary>Cómo usar</summary>
-    <ul><li>Completa proyecto, monto, cuotas, primer mes y desfase.</li><li>Toca "Generar asientos" y revisa el resumen.</li><li>Toca "Copiar filas" y pega al final de la hoja Libro DIARIO.</li><li>Fecha, ID, Asiento, Respaldo y Operación quedan vacíos para que los completes.</li><li>Anticipos: elige socio y monto; la boleta sale en el mes que indiques, con la retención del año de la boleta.</li><li>Aportes: cuando un socio paga un gasto con su plata, arma el aporte y la devolución proyectada, cada uno con 2 líneas.</li><li>Cada cuota se divide en partes iguales y la última absorbe la diferencia. El IVA se calcula sobre cada cuota.</li></ul></details>
+    <ul><li>Completa proyecto, monto, cuotas, primer mes y desfase.</li><li>Toca "Generar asientos" y revisa el resumen.</li><li>Toca "Copiar filas" y pega al final de la hoja Libro DIARIO.</li><li>Fecha, ID, Asiento, Respaldo y Operación quedan vacíos para que los completes.</li><li>Anticipos: el monto es el líquido que sale del banco; elige socio y monto; la boleta sale en el mes que indiques, con la retención del año de la boleta.</li><li>Aportes: cada aporte genera 2 líneas (gasto y Aportes por Capitalizar) y su devolución proyectada con 2 líneas, por el mismo monto. Cuando un socio paga un gasto con su plata, arma el aporte y la devolución proyectada, cada uno con 2 líneas.</li><li>Cada cuota se divide en partes iguales y la última absorbe la diferencia. El IVA se calcula sobre cada cuota.</li></ul></details>
   <details><summary>Respaldo</summary>
     <p>En "Respaldo" bajas o copias tus ajustes y proyectos. Avisa en amarillo a los 7 días y en rojo a los 14 sin respaldar. Al restaurar ves un resumen, se guarda una copia previa y puedes deshacer.</p></details>
   <details><summary>PIN</summary>
@@ -347,7 +380,7 @@ details ul{padding-left:18px}
 <script>
 (function () {
 'use strict';
-var APP = 'll_cuotas_', VERSION = '1.2.2', VFECHA = '23-12-2026';
+var APP = 'll_cuotas_', VERSION = '1.3.0', VFECHA = '23-12-2026';
 var MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 var COLS = ['Año','Mes','Día','Fecha','ID','Asiento','Estado','Clase','Cuenta','Glosa','Debe','Haber','Observaciónes','División','Proyecto','Respaldo','Operación','Ubicación'];
 var CUENTAS = [
@@ -694,7 +727,6 @@ function cargarFormAnt() {
   if (m > 11) { m = 0; y++; }
   pintarSocios();
   if (u.socio && S.socios.indexOf(u.socio) >= 0) $('a-socio').value = u.socio;
-  $('a-estado').value = u.estado || S.estadoAnt;
   $('a-proy').value = u.proy || '';
   $('a-monto').value = u.monto ? miles(u.monto) : '';
   selMesA.value = u.mes != null ? u.mes : m;
@@ -725,9 +757,9 @@ function generarAnt() {
   if (!(anio >= 2000 && anio <= 2100)) { err.push('El año debe ser entre 2000 y 2100.'); bad.push('a-anio'); }
   if (tasaTxt) { over = parseFloat(tasaTxt.replace(',', '.')); if (!(over >= 0 && over < 100)) { err.push('La tasa debe estar entre 0 y 100.'); bad.push('a-tasa'); } }
   if (err.length) { bad.forEach(function (id) { $(id).classList.add('bad'); }); show($('msg-ant'), err.join(' '), 'er'); ultimo = null; mostrarRes(); return; }
-  var p = { socio: socio, proy: $('a-proy').value.trim(), monto: monto, mes: mes, anio: anio, meses: meses, div: $('a-div').value.trim(), estado: $('a-estado').value, tasa: over };
+  var p = { socio: socio, proy: $('a-proy').value.trim(), monto: monto, mes: mes, anio: anio, meses: meses, div: $('a-div').value.trim(), estado: S.estadoAnt, tasa: over };
   show($('msg-ant'), p.proy ? '' : 'El proyecto quedó vacío.', p.proy ? '' : 'av');
-  S.ultimoAnt = { socio: socio, estado: p.estado, proy: p.proy, monto: monto, mes: mes, anio: anio, meses: meses, tasa: tasaTxt, div: p.div };
+  S.ultimoAnt = { socio: socio, proy: p.proy, monto: monto, mes: mes, anio: anio, meses: meses, tasa: tasaTxt, div: p.div };
   if (p.proy && S.proyectos.indexOf(p.proy) < 0) { S.proyectos.push(p.proy); pintarProyectos(); pintarListaProy(); }
   save();
   ultimo = { modo: 'ant', res: calcularAnt(p), p: p };
@@ -780,8 +812,6 @@ function cargarFormAp() {
   selMesAp.value = u.mes != null ? u.mes : m;
   $('ap-anio').value = u.anio || y;
   $('ap-meses').value = (u.meses != null && u.meses !== '') ? u.meses : S.mesesDev;
-  $('ap-div').value = u.div != null ? u.div : S.divisionAp;
-  $('ap-proy').value = u.proy || '';
   $('ap-iva').checked = !!u.iva;
 }
 $('ap-monto').addEventListener('input', function () {
@@ -798,9 +828,9 @@ function generarAp() {
   if (!(meses >= 0 && meses <= 36)) { err.push('Los meses hasta la devolución van de 0 a 36.'); bad.push('ap-meses'); }
   if (!(anio >= 2000 && anio <= 2100)) { err.push('El año debe ser entre 2000 y 2100.'); bad.push('ap-anio'); }
   if (err.length) { bad.forEach(function (id) { $(id).classList.add('bad'); }); show($('msg-ap'), err.join(' '), 'er'); ultimo = null; mostrarRes(); return; }
-  var p = { socio: socio, desc: $('ap-desc').value.trim(), monto: monto, mes: mes, anio: anio, meses: meses, div: $('ap-div').value.trim(), proy: $('ap-proy').value.trim(), iva: $('ap-iva').checked };
+  var p = { socio: socio, desc: $('ap-desc').value.trim(), monto: monto, mes: mes, anio: anio, meses: meses, div: S.divisionAp, proy: '', iva: $('ap-iva').checked };
   show($('msg-ap'), p.desc ? '' : 'La descripción quedó vacía.', p.desc ? '' : 'av');
-  S.ultimoAp = { socio: socio, desc: p.desc, monto: monto, mes: mes, anio: anio, meses: meses, div: p.div, proy: p.proy, iva: p.iva };
+  S.ultimoAp = { socio: socio, desc: p.desc, monto: monto, mes: mes, anio: anio, meses: meses, iva: p.iva };
   save();
   ultimo = { modo: 'ap', res: calcularAp(p), p: p };
   pintarResultadoAp(); mostrarRes();
@@ -1068,6 +1098,11 @@ $('info-x').addEventListener('click', function () { $('info').hidden = true; });
 $('info').addEventListener('click', function (e) { if (e.target === $('info')) $('info').hidden = true; });
 $('info-ver').textContent = 'Asientos de cuotas, versión ' + VERSION + ' (' + VFECHA + '). Hecho por LuiLab para uso personal.';
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { $('info').hidden = true; } });
+
+/* ---------- campos numéricos cortos: solo dígitos, con tope ---------- */
+Array.prototype.forEach.call(document.querySelectorAll('input.num'), function (el) {
+  el.addEventListener('input', function () { var v = soloDigitos(el.value).slice(0, parseInt(el.getAttribute('maxlength'), 10) || 9); if (v !== el.value) el.value = v; });
+});
 
 /* ---------- inicio ---------- */
 armarCuentas(); pintarAjustes(); pintarProyectos(); cargarForm(); cargarFormAnt(); cargarFormAp(); aplicarTema(); avisoRespaldo(); ver('gen');
